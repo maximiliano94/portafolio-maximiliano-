@@ -333,3 +333,87 @@ hr {
         gap: 15px;
     }
 }
+/* icono de git */
+.icono-git {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    background-color: #1E293B;
+    color:  #F8FAFC;
+
+    border-radius: 8px;
+    text-decoration: none; 
+
+    transition: all 0.3s ease;
+}
+.icono-github:hover {
+    background-color: #38BDF8;
+    color: #0B1120;
+    transform: translateY(-3px);
+}
+
+
+
+/* CONTENEDOR DE BOTONES */
+
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+/* ICONO DE GITHUB */
+
+.botones a.icono-github,
+.botones a.icono-github:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    flex-shrink: 0;
+
+    background-color: #1E293B;
+    color: #F8FAFC;
+
+    border-radius: 8px;
+    text-decoration: none;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.botones a.icono-github svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.botones a.icono-github:hover {
+    background-color: #38BDF8;
+    color: #0B1120;
+    transform: translateY(-3px);
+}
+
+.botones a.enlace-sobre-mi,
+.botones a.enlace-sobre-mi:visited {
+    color: #CBD5E1;
+    background-color: transparent;
+    text-decoration: none;
+    padding: 14px 10px;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+.botones a.enlace-sobre-mi:hover {
+    color: #38BDF8;;
+}
