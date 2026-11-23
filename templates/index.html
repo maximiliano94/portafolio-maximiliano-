@@ -1,12 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio - Maximiliano Jara</title>
-</head>
-<body>
-    <h1>Hola, soy Maximiliano  <br> Jara Garcia</h1>
-    <p>Futuro Desarrollador Full-Stack</p>  
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<section class="hero">
+
+    <!-- PRESENTACIÓN -->
+    <div class="presentacion">
+
+        <span class="etiqueta">
+            Estudiante autodidacta · 60 min diarios
+        </span>
+
+        <h1>
+            Hola, soy
+            <span class="nombre">
+                Maximiliano Jara García.
+            </span>
+        </h1>
+
+        <h2>
+            Futuro desarrollador Full Stack.
+        </h2>
+
+        <p>
+            Estoy aprendiendo programación desde cero
+            mediante proyectos prácticos.
+            Mi objetivo es desarrollar aplicaciones
+            web funcionales y construir un
+            portafolio profesional.
+        </p>
+
+        <!-- BOTONES -->
+        <div class="botones">
+
+            <a href="#proyectos" class="boton-principal">
+                Ver mis proyectos
+            </a>
+
+            <a href="https://github.com"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="boton-secundario">
+                Mi GitHub
+            </a>
+
+           
+
+        </div>
+
+    </div>
+
+    <!-- TARJETA PYTHON -->
+    <div class="tarjeta-codigo">
+
+        <div class="codigo-header">
+
+            <div class="circulos">
+                <span class="rojo"></span>
+                <span class="azul"></span>
+                <span class="verde"></span>
+            </div>
+
+            <span>maximiliano.py</span>
+
+        </div>
+
+        <pre><code><span class="variable">nombre</span> = <span class="texto">"Maximiliano"</span>
+<span class="variable">objetivo</span> = <span class="texto">"Aprender Python"</span>
+<span class="funcion">print</span>(nombre)</code></pre>
+
+        <div class="codigo-footer">
+            <span>Python · Flask</span>
+            <span class="estado">● En desarrollo</span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

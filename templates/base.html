@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portafolio | Maximiliano Jara</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="cabecera">
+
+        <!-- LOGO Y NOMBRE -->
+        <div class="marca">
+
+            <div class="logo">&gt;_</div>
+
+            <div class="marca-texto">
+                <strong>Maximiliano Jara</strong>
+
+                <span class="disponibilidad">
+                    ● Disponible para aprender y colaborar
+                </span>
+            </div>
+
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav class="menu">
+
+            <a href="{{ url_for('index') }}">
+                Inicio
+            </a>
+
+            <a href="{{ url_for('sobre_mi') }}">
+                Sobre mí
+            </a>
+
+            <a href="{{ url_for('index') }}#tecnologias">
+                Tecnologías
+            </a>
+
+            <a href="{{ url_for('index') }}#proyectos">
+                Proyectos
+            </a>
+
+            <a href="{{ url_for('index') }}#aprendizaje">
+                Mi Aprendizaje
+            </a>
+
+            <a href="{{ url_for('index') }}#contacto">
+                Contacto
+            </a>
+
+        </nav>
+
+        <!-- ENLACE GITHUB -->
+        <a class="github-header"
+           href="https://github.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+
+    </header>
+
+    <!-- CONTENIDO DE CADA PÁGINA -->
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
