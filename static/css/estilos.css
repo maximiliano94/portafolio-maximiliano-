@@ -505,6 +505,96 @@ hr {
     color: #0B1120;
 }
 
+/* 11. PÁGINA TECNOLOGÍAS */
+
+.tecnologias {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+}
+
+.tecnologias-contenido {
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+}
+
+.tecnologias-titulo {
+    color: #F8FAFC;
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+.tecnologias-presentacion {
+    color: #CBD5E1;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 32px;
+}
+
+.tarjetas-tecnologias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.tarjeta-tecnologia {
+    background-color: #151E30;
+    border: 1px solid #26354B;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+}
+
+.tarjeta-tecnologia h2 {
+    color: #F8FAFC;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.tecnologia-categoria {
+    display: inline-block;
+    color: #38BDF8;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-tecnologia p {
+    color: #CBD5E1;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.tecnologia-estado {
+    display: inline-block;
+    color: #34D399;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .tarjetas-tecnologias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tarjetas-tecnologias {
+        grid-template-columns: 1fr;
+    }
+
+    .tecnologias {
+        padding: 40px 16px;
+    }
+
+    .tecnologias-titulo {
+        font-size: 32px;
+    }
+}
+
 @media (max-width: 900px) {
     .tarjetas-sobre-mi {
         grid-template-columns: repeat(2, 1fr);

@@ -9,3 +9,54 @@ perfil = {
     "aprendiendo": True,
     "horas_estudio": 1
 }
+
+tecnologias = [
+    {
+        "nombre": "Python",
+        "descripcion": "Lenguaje de programación para desarrollo web y automatización.",
+        "categoria": "Lenguaje",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "Flask",
+        "descripcion": "Microframework web de Python para crear aplicaciones y rutas.",
+        "categoria": "Framework",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "Jinja2",
+        "descripcion": "Motor de plantillas para generar HTML dinámico.",
+        "categoria": "Plantillas",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "HTML",
+        "descripcion": "Lenguaje de marcado para estructurar páginas web.",
+        "categoria": "Marcado",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "CSS",
+        "descripcion": "Lenguaje de estilos para diseñar y maquetar interfaces.",
+        "categoria": "Estilos",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "Git",
+        "descripcion": "Sistema de control de versiones para gestionar código.",
+        "categoria": "Control de versiones",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "GitHub",
+        "descripcion": "Plataforma para alojar repositorios y colaborar.",
+        "categoria": "Plataforma",
+        "estado": "En aprendizaje"
+    },
+    {
+        "nombre": "OpenCode",
+        "descripcion": "Herramienta de asistencia para desarrollo con IA.",
+        "categoria": "Herramienta",
+        "estado": "En aprendizaje"
+    }
+]

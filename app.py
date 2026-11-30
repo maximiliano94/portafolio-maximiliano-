@@ -1,7 +1,7 @@
 
 from flask import Flask, render_template
 from livereload import Server
-from datos import perfil
+from datos import perfil, tecnologias as lista_tecnologias
 
 # Crear aplicación Flask
 app = Flask(__name__)
@@ -15,6 +15,11 @@ def index():
 @app.route("/sobre-mi")
 def sobre_mi():
     return render_template("sobre_mi.html", perfil=perfil)
+
+# Página Tecnologías
+@app.route("/tecnologias")
+def tecnologias():
+    return render_template("tecnologias.html", perfil=perfil, tecnologias=lista_tecnologias)
 
 # Servidor de desarrollo con recarga automática
 if __name__ == "__main__":
