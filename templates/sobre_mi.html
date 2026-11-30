@@ -1,24 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/estilos.css') }}">
-</head>
-    <title>Sobre Mí</title>
-</head>
-</head>
+{% extends "base.html" %} {% block contenido %}
 
-<body>
-    <h1>Sobre mí</h1>
+<section class="sobre-mi">
+  <div class="sobre-mi-contenido">
+    <h1 class="sobre-mi-titulo">Sobre mí</h1>
 
-    <p>
-        Estoy aprendiendo programación
-        con Python y Flask.
+    <p class="sobre-mi-nombre">{{ perfil.nombre }}</p>
+
+    <p class="sobre-mi-presentacion">
+      Estoy aprendiendo desarrollo de software mediante proyectos prácticos con
+      Python, Flask, Jinja2, HTML y CSS.
     </p>
 
-    <a href="{{ url_for('index') }}">
-        Volver al inicio
-    </a>
-</html>
+    <p class="sobre-mi-objetivo">
+      Objetivo profesional: Convertirme en IA Engineer.
+    </p>
+
+    <div class="tarjetas-sobre-mi">
+      <article class="tarjeta-sobre-mi">
+        <h2>Tecnologías en aprendizaje</h2>
+        <p>Python, Flask, Jinja2, HTML y CSS.</p>
+      </article>
+
+      <article class="tarjeta-sobre-mi">
+        <h2>Objetivo profesional</h2>
+        <p>Convertirme en IA Engineer.</p>
+      </article>
+
+      <article class="tarjeta-sobre-mi">
+        <h2>Metodología de aprendizaje</h2>
+        <p>
+          Aprendo mediante proyectos prácticos, dedicando tiempo diario al estudio
+          y a la construcción de un portafolio profesional.
+        </p>
+      </article>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="enlace-inicio">← Volver al inicio</a>
+  </div>
+</section>
+
+{% endblock %}

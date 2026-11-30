@@ -14,7 +14,7 @@ def index():
 # Página Sobre mí
 @app.route("/sobre-mi")
 def sobre_mi():
-    return render_template("sobre_mi.html")
+    return render_template("sobre_mi.html", perfil=perfil)
 
 # Servidor de desarrollo con recarga automática
 if __name__ == "__main__":
