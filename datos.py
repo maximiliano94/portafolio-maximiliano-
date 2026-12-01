@@ -60,3 +60,13 @@ tecnologias = [
         "estado": "En aprendizaje"
     }
 ]
+
+proyectos = [
+    {
+        "nombre": "Portafolio profesional",
+        "descripcion": "Sitio web personal construido con Python, Flask, Jinja2, HTML y CSS, con páginas dinámicas y navegación entre secciones.",
+        "tecnologias": ["Python", "Flask", "Jinja2", "HTML", "CSS", "Git"],
+        "estado": "En desarrollo",
+        "repositorio": "https://github.com/maximiliano94/portafolio-maximiliano-.git"
+    }
+]
