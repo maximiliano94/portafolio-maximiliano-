@@ -612,6 +612,110 @@ hr {
     text-align: center;
 }
 
+/* 13. PÁGINA MI APRENDIZAJE */
+
+.aprendizaje {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+}
+
+.aprendizaje-contenido {
+    max-width: 900px;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.aprendizaje-titulo {
+    color: #F8FAFC;
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+.aprendizaje-presentacion {
+    color: #CBD5E1;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 32px;
+}
+
+.lista-aprendizaje {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.tarjeta-aprendizaje {
+    background-color: #172136;
+    border: 1px solid #26354B;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+}
+
+.aprendizaje-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.tarjeta-aprendizaje h2 {
+    color: #F8FAFC;
+    font-size: 18px;
+    margin: 0;
+}
+
+.estado-aprendizaje {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.estado-celeste {
+    background-color: #38BDF8;
+    color: #0B1120;
+}
+
+.estado-verde {
+    background-color: #10B981;
+    color: #0B1120;
+}
+
+.estado-gris {
+    background-color: #475569;
+    color: #F8FAFC;
+}
+
+.aprendizaje-contenido-texto {
+    color: #CBD5E1;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .aprendizaje {
+        padding: 40px 16px;
+    }
+
+    .aprendizaje-titulo {
+        font-size: 32px;
+    }
+
+    .aprendizaje-contenido {
+        max-width: 100%;
+        margin-inline: auto;
+    }
+}
+
 .proyectos-titulo {
     color: #F8FAFC;
     font-size: 42px;

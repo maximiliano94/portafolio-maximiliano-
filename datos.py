@@ -70,3 +70,26 @@ proyectos = [
         "repositorio": "https://github.com/maximiliano94/portafolio-maximiliano-.git"
     }
 ]
+
+aprendizaje = [
+    {
+        "titulo": "Fundamentos de Python",
+        "estado": "En aprendizaje",
+        "contenido": "variables, funciones, listas y diccionarios"
+    },
+    {
+        "titulo": "Desarrollo web con Flask",
+        "estado": "En práctica",
+        "contenido": "rutas, plantillas Jinja2 y páginas dinámicas"
+    },
+    {
+        "titulo": "Git y GitHub",
+        "estado": "En práctica",
+        "contenido": "ramas, commits y control de versiones"
+    },
+    {
+        "titulo": "Ingeniería de IA",
+        "estado": "Próximamente",
+        "contenido": "APIs de modelos, machine learning y aplicaciones de inteligencia artificial"
+    }
+]
