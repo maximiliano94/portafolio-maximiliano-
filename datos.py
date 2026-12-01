@@ -93,3 +93,9 @@ aprendizaje = [
         "contenido": "APIs de modelos, machine learning y aplicaciones de inteligencia artificial"
     }
 ]
+
+contacto = {
+    "email": "maximiliano.jara_2803@hotmail.cl",
+    "github": "https://github.com/maximiliano94",
+    "linkedin": "https://www.linkedin.com/in/maximilaino-jara-garcia-a72a3815a/"
+}
