@@ -1,0 +1,144 @@
+<section id="sobre-mi" class="sobre-mi">
+  <div class="sobre-mi-contenido">
+    <header class="seccion-encabezado sobre-mi-encabezado">
+      <span class="seccion-rotulo">01 · Presentación</span>
+      <h1 class="sobre-mi-titulo">Sobre mí</h1>
+    </header>
+
+    <div class="sobre-mi-layout">
+      <!-- COLUMNA IZQUIERDA: TARJETA DE PERFIL -->
+      <article class="tarjeta-perfil">
+        <div class="perfil-icono" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+
+        <h2 class="perfil-nombre">{{ perfil.nombre }}</h2>
+
+        <p class="perfil-presentacion">
+          Soy una persona autodidacta que está aprendiendo desarrollo de software
+          desde cero. Construyo mi portafolio con proyectos propios para convertir
+          la práctica en experiencia real.
+        </p>
+
+        <p class="perfil-aprendizaje">
+          Mi aprendizaje práctico se centra en Python, Flask y Jinja2: creo rutas,
+          plantillas dinámicas y páginas completas con HTML y CSS.
+        </p>
+
+        <p class="perfil-objetivo">
+          <span class="perfil-objetivo-etiqueta">Objetivo profesional</span>
+          Convertirme en IA Engineer.
+        </p>
+
+        <!-- CAJA INFORMATIVA INFERIOR -->
+        <div class="enfoque-tecnico">
+          <h3>Enfoque técnico</h3>
+          <p>
+            Aprendizaje autodidacta basado en proyectos: cada nueva herramienta se
+            aplica directamente en el portafolio.
+          </p>
+
+          <ul class="enfoque-lista">
+            {% for tecnologia in tecnologias %}
+            <li>{{ tecnologia.nombre }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+
+      <!-- COLUMNA DERECHA: TRES TARJETAS -->
+      <div class="sobre-mi-datos">
+        <article class="tarjeta-dato tarjeta-dato-verde">
+          <div class="dato-icono" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </div>
+
+          <span class="dato-etiqueta">Hábito · Disciplina</span>
+          <h2 class="dato-titulo">{{ perfil.horas_estudio * 60 }} min/día</h2>
+          <p class="dato-descripcion">
+            Dedicación diaria al aprendizaje y práctica de programación.
+          </p>
+        </article>
+
+        <article class="tarjeta-dato tarjeta-dato-violeta">
+          <div class="dato-icono" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+              ></path>
+            </svg>
+          </div>
+
+          <span class="dato-etiqueta">Metodología</span>
+          <h2 class="dato-titulo">Aprender haciendo</h2>
+          <p class="dato-descripcion">
+            Desarrollo de proyectos reales para practicar nuevos conceptos.
+          </p>
+        </article>
+
+        <article class="tarjeta-dato tarjeta-dato-celeste">
+          <div class="dato-icono" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="6" y1="3" x2="6" y2="15"></line>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+          </div>
+
+          <span class="dato-etiqueta">Control de versiones</span>
+          <h2 class="dato-titulo">GitHub First</h2>
+          <p class="dato-descripcion">
+            Uso de Git y GitHub para documentar y guardar avances.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

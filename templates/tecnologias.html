@@ -1,25 +1,3 @@
 {% extends "base.html" %} {% block contenido %}
-
-<section class="tecnologias">
-  <div class="tecnologias-contenido">
-    <h1 class="tecnologias-titulo">Mis Tecnologías</h1>
-    <p class="tecnologias-presentacion">
-      Herramientas que estoy aprendiendo y aplicando en proyectos reales.
-    </p>
-
-    <div class="tarjetas-tecnologias">
-      {% for tecnologia in tecnologias %}
-      <article class="tarjeta-tecnologia">
-        <h2>{{ tecnologia.nombre }}</h2>
-        <span class="tecnologia-categoria">{{ tecnologia.categoria }}</span>
-        <p>{{ tecnologia.descripcion }}</p>
-        <span class="tecnologia-estado">{{ tecnologia.estado }}</span>
-      </article>
-      {% endfor %}
-    </div>
-
-    <a href="{{ url_for('index') }}" class="enlace-inicio">← Volver al inicio</a>
-  </div>
-</section>
-
+{% include "partials/_tecnologias.html" %}
 {% endblock %}

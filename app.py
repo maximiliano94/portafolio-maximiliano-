@@ -1,7 +1,7 @@
 
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, url_for
 from livereload import Server
-from datos import perfil, tecnologias as lista_tecnologias, proyectos as lista_proyectos, aprendizaje as lista_aprendizaje, contacto
+from datos import perfil, tecnologias as lista_tecnologias, categorias_tecnologias, proyectos as lista_proyectos, aprendizaje as lista_aprendizaje, contacto
 
 # Crear aplicación Flask
 app = Flask(__name__)
@@ -9,32 +9,36 @@ app = Flask(__name__)
 # Página principal
 @app.route("/")
 def index():
-    return render_template("index.html", perfil=perfil)
+    return render_template(
+        "index.html",
+        perfil=perfil,
+        tecnologias=lista_tecnologias,
+        categorias_tecnologias=categorias_tecnologias,
+        proyectos=lista_proyectos,
+        aprendizaje=lista_aprendizaje,
+        contacto=contacto,
+    )
 
-# Página Sobre mí
+# Rutas antiguas: redirigen a la sección correspondiente de la página principal
 @app.route("/sobre-mi")
 def sobre_mi():
-    return render_template("sobre_mi.html", perfil=perfil)
+    return redirect(url_for("index") + "#sobre-mi")
 
-# Página Tecnologías
 @app.route("/tecnologias")
 def tecnologias():
-    return render_template("tecnologias.html", perfil=perfil, tecnologias=lista_tecnologias)
+    return redirect(url_for("index") + "#tecnologias")
 
-# Página Proyectos
 @app.route("/proyectos")
 def proyectos():
-    return render_template("proyectos.html", perfil=perfil, proyectos=lista_proyectos)
+    return redirect(url_for("index") + "#proyectos")
 
-# Página Mi Aprendizaje
 @app.route("/aprendizaje")
 def aprendizaje():
-    return render_template("aprendizaje.html", perfil=perfil, aprendizaje=lista_aprendizaje)
+    return redirect(url_for("index") + "#aprendizaje")
 
-# Página Contacto
 @app.route("/contacto")
 def contacto_page():
-    return render_template("contacto.html", perfil=perfil, contacto=contacto)
+    return redirect(url_for("index") + "#contacto")
 
 # Servidor de desarrollo con recarga automática
 if __name__ == "__main__":

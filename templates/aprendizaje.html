@@ -1,33 +1,3 @@
 {% extends "base.html" %} {% block contenido %}
-
-<section class="aprendizaje">
-  <div class="aprendizaje-contenido">
-    <h1 class="aprendizaje-titulo">Mi Aprendizaje</h1>
-    <p class="aprendizaje-presentacion">
-      Mi proceso de aprendizaje en programación y mi preparación para convertirme
-      en IA Engineer.
-    </p>
-
-    <div class="lista-aprendizaje">
-      {% for etapa in aprendizaje %}
-      <article class="tarjeta-aprendizaje">
-        <div class="aprendizaje-encabezado">
-          <h2>{{ etapa.titulo }}</h2>
-          {% if etapa.estado == "En aprendizaje" %}
-          <span class="estado-aprendizaje estado-celeste">{{ etapa.estado }}</span>
-          {% elif etapa.estado == "En práctica" %}
-          <span class="estado-aprendizaje estado-verde">{{ etapa.estado }}</span>
-          {% else %}
-          <span class="estado-aprendizaje estado-gris">{{ etapa.estado }}</span>
-          {% endif %}
-        </div>
-        <p class="aprendizaje-contenido-texto">{{ etapa.contenido }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <a href="{{ url_for('index') }}" class="enlace-inicio">← Volver al inicio</a>
-  </div>
-</section>
-
+{% include "partials/_aprendizaje.html" %}
 {% endblock %}

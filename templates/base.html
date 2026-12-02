@@ -8,6 +8,10 @@
 
     <title>Portafolio | Maximiliano Jara</title>
 
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='favicon.svg') }}">
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
@@ -33,29 +37,29 @@
         </div>
 
         <!-- MENÚ DE NAVEGACIÓN -->
-        <nav class="menu">
+        <nav class="menu" aria-label="Navegación principal">
 
-            <a href="{{ url_for('index') }}">
+            <a href="{{ url_for('index') }}#inicio">
                 Inicio
             </a>
 
-            <a href="{{ url_for('sobre_mi') }}">
+            <a href="{{ url_for('index') }}#sobre-mi">
                 Sobre mí
             </a>
 
-            <a href="{{ url_for('tecnologias') }}">
+            <a href="{{ url_for('index') }}#tecnologias">
                 Tecnologías
             </a>
 
-            <a href="{{ url_for('proyectos') }}">
+            <a href="{{ url_for('index') }}#proyectos">
                 Proyectos
             </a>
 
-            <a href="{{ url_for('aprendizaje') }}">
+            <a href="{{ url_for('index') }}#aprendizaje">
                 Mi Aprendizaje
             </a>
 
-            <a href="{{ url_for('contacto_page') }}">
+            <a href="{{ url_for('index') }}#contacto">
                 Contacto
             </a>
 
