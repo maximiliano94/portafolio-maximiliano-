@@ -13,7 +13,10 @@
       {% for etapa in aprendizaje %}
       <article class="tarjeta-aprendizaje {% if etapa.estado == 'En aprendizaje' %}etapa-celeste{% elif etapa.estado == 'En práctica' %}etapa-verde{% else %}etapa-gris{% endif %}">
         <div class="aprendizaje-encabezado">
-          <h2>{{ etapa.titulo }}</h2>
+          <div class="aprendizaje-titulo-grupo">
+            <span class="etapa-numero" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+            <h2>{{ etapa.titulo }}</h2>
+          </div>
           {% if etapa.estado == "En aprendizaje" %}
           <span class="estado-aprendizaje estado-celeste">{{ etapa.estado }}</span>
           {% elif etapa.estado == "En práctica" %}
@@ -26,7 +29,5 @@
       </article>
       {% endfor %}
     </div>
-
-    <a href="{{ url_for('index') }}#inicio" class="enlace-inicio">← Volver al inicio</a>
   </div>
 </section>

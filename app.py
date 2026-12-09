@@ -1,10 +1,26 @@
 
+from pathlib import Path
+
 from flask import Flask, redirect, render_template, url_for
 from livereload import Server
 from datos import perfil, tecnologias as lista_tecnologias, categorias_tecnologias, proyectos as lista_proyectos, aprendizaje as lista_aprendizaje, contacto
 
 # Crear aplicación Flask
 app = Flask(__name__)
+
+
+@app.context_processor
+def utilidades_plantillas():
+    """Funciones auxiliares disponibles en las plantillas Jinja2."""
+
+    def archivo_estatico_existe(ruta):
+        """Comprueba si un archivo existe dentro de la carpeta static."""
+        if not ruta or not app.static_folder:
+            return False
+        return (Path(app.static_folder) / ruta).is_file()
+
+    return {"archivo_estatico_existe": archivo_estatico_existe}
+
 
 # Página principal
 @app.route("/")

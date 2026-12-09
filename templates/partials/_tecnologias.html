@@ -31,7 +31,7 @@
       {% for categoria in categorias_tecnologias %}
       {% set items = tecnologias|selectattr("categoria", "equalto", categoria)|list %}
       {% if items %}
-      <article class="categoria-tecnologias{% if categoria == 'Desarrollo frontend' or categoria == 'Desarrollo backend' %} categoria-con-info{% endif %}">
+      <article class="categoria-tecnologias">
         <div class="categoria-cabecera">
           <span class="categoria-icono" aria-hidden="true">
             {% if categoria == "Fundamentos" %}
@@ -101,9 +101,5 @@
       {% endif %}
       {% endfor %}
     </div>
-
-    <a href="{{ url_for('index') }}#inicio" class="enlace-inicio">
-      ← Volver al inicio
-    </a>
   </div>
 </section>

@@ -120,7 +120,10 @@ proyectos = [
         "tecnologias": ["Python", "Flask", "Jinja2", "HTML", "CSS", "Git"],
         "estado": "En desarrollo",
         "repositorio": "https://github.com/maximiliano94/portafolio-maximiliano-.git",
-        "captura": None
+        # Captura real de la página Inicio
+        "captura": "images/portafolio-preview.webp",
+        # Define aquí la URL pública cuando el sitio esté desplegado
+        "demo": None
     }
 ]
 

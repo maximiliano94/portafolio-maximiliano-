@@ -16,11 +16,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Evita que la cabecera tape los títulos al navegar por anclas */
-section[id] {
-    scroll-margin-top: 100px;
-}
-
 /* 2. NAVEGACIÓN */
 
 nav {
@@ -687,8 +682,8 @@ hr {
 .tarjeta-aprendizaje {
     background-color: #172136;
     border: 1px solid #26354B;
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 14px;
+    padding: 22px 24px;
     text-align: left;
 }
 
@@ -696,17 +691,65 @@ hr {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.aprendizaje-titulo-grupo {
+    display: flex;
+    align-items: center;
     gap: 12px;
-    margin-bottom: 8px;
+    min-width: 0;
+}
+
+.etapa-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 36px;
+    height: 28px;
+    padding: 0 8px;
+    color: #7DD3FC;
+    background-color: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* El número de etapa hereda el color de su estado real */
+.etapa-celeste .etapa-numero {
+    color: #7DD3FC;
+    background-color: rgba(56, 189, 248, 0.10);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.etapa-verde .etapa-numero {
+    color: #6EE7B7;
+    background-color: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.etapa-gris .etapa-numero {
+    color: #94A3B8;
+    background-color: rgba(71, 85, 105, 0.16);
+    border-color: rgba(71, 85, 105, 0.45);
 }
 
 .tarjeta-aprendizaje h2 {
     color: #F8FAFC;
-    font-size: 18px;
+    font-size: 19px;
+    line-height: 1.3;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .estado-aprendizaje {
+    flex-shrink: 0;
+    margin-left: auto;
     font-size: 12px;
     padding: 4px 10px;
     border-radius: 999px;
@@ -1177,8 +1220,9 @@ hr {
     backdrop-filter: blur(12px);
 }
 
+/* Compensación única de las anclas: altura real de la cabecera + 28 px */
 section[id] {
-    scroll-margin-top: calc(var(--altura-cabecera) + 16px);
+    scroll-margin-top: calc(var(--altura-cabecera) + 28px);
 }
 
 body {
@@ -1499,6 +1543,8 @@ body {
 .categorias-tecnologias {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Las cuatro tarjetas comparten altura; el contenido fluye desde arriba */
+    align-items: stretch;
     gap: 16px;
     margin-bottom: 40px;
     text-align: left;
@@ -1546,12 +1592,6 @@ body {
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-/* Las tarjetas sin bloque informativo reparten sus filas para no dejar huecos */
-.categoria-tecnologias:not(.categoria-con-info) .lista-tecnologias {
-    flex: 1;
-    justify-content: space-evenly;
 }
 
 .item-tecnologias {
@@ -1607,8 +1647,7 @@ body {
 
 /* Bloques informativos de Frontend y Backend */
 .categoria-informacion {
-    margin-top: auto;
-    padding: 12px 14px;
+    padding: 12px;
     background-color: #151B2B;
     border-radius: 8px;
 }
@@ -1779,10 +1818,6 @@ textarea:focus-visible {
 
 /* El menú pasa a tres líneas: compactamos la cabecera */
 @media (max-width: 599px) {
-    :root {
-        --altura-cabecera: 103px;
-    }
-
     .cabecera {
         padding: 10px 12px;
         gap: 8px;
@@ -1826,19 +1861,6 @@ textarea:focus-visible {
     }
 }
 
-/* El menú vuelve a ocupar tres líneas */
-@media (max-width: 540px) {
-    :root {
-        --altura-cabecera: 126px;
-    }
-}
-
-@media (max-width: 439px) {
-    :root {
-        --altura-cabecera: 149px;
-    }
-}
-
 /* 16. AJUSTES FINALES DE CONTENIDO Y JERARQUÍA */
 
 /* Rótulos y encabezados comunes */
@@ -1872,21 +1894,23 @@ textarea:focus-visible {
 }
 
 .tarjeta-proyecto {
-    display: grid;
-    grid-template-columns: minmax(260px, 0.9fr) 1.1fr;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     align-items: stretch;
 }
 
 .proyecto-vista-previa {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background-color: var(--color-fondo);
     border: 1px solid var(--color-borde);
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 .proyecto-vista-previa img {
@@ -1894,6 +1918,17 @@ textarea:focus-visible {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Prioriza la parte superior de la captura (cabecera y hero) */
+    object-position: center top;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+/* Zoom discreto al pasar el cursor sobre la tarjeta */
+@media (hover: hover) {
+    .tarjeta-proyecto:hover .proyecto-vista-previa img {
+        transform: scale(1.03);
+        filter: brightness(1.05);
+    }
 }
 
 .vista-previa-no-disponible {
@@ -1911,6 +1946,18 @@ textarea:focus-visible {
 .proyecto-contenido {
     display: flex;
     flex-direction: column;
+}
+
+.proyecto-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 16px;
+}
+
+.proyecto-enlaces .proyecto-enlace {
+    margin-top: 0;
 }
 
 .tarjeta-proyecto .estado-proyecto {
@@ -1976,6 +2023,43 @@ textarea:focus-visible {
     background-color: #475569;
 }
 
+/* Línea de tiempo en móvil: menos margen y sin solapamientos */
+@media (max-width: 768px) {
+    .lista-aprendizaje {
+        padding-left: 24px;
+        gap: 16px;
+    }
+
+    .lista-aprendizaje::before {
+        left: 7px;
+    }
+
+    .tarjeta-aprendizaje {
+        padding: 18px 16px;
+        border-radius: 12px;
+    }
+
+    .tarjeta-aprendizaje::before {
+        left: -24px;
+        top: 20px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .aprendizaje-encabezado {
+        gap: 8px 10px;
+    }
+
+    .tarjeta-aprendizaje h2 {
+        font-size: 17px;
+    }
+
+    .etapa-numero {
+        min-width: 32px;
+        height: 26px;
+    }
+}
+
 /* Contacto: correo destacado y formulario claramente deshabilitado */
 .tarjeta-contacto-destacada {
     border-color: var(--color-acento);
@@ -2019,17 +2103,6 @@ textarea:focus-visible {
     color: #94A3B8;
     opacity: 1;
     cursor: not-allowed;
-}
-
-/* Responsive de los nuevos bloques */
-@media (max-width: 900px) {
-    .tarjeta-proyecto {
-        grid-template-columns: 1fr;
-    }
-
-    .proyecto-vista-previa {
-        min-height: 180px;
-    }
 }
 
 /* 18. INICIO (HERO) — DISTRIBUCIÓN COMPACTA */
@@ -2265,5 +2338,185 @@ textarea:focus-visible {
 
     .hero .editor-codigo {
         font-size: 12px;
+    }
+}
+
+/* 17. MENÚ RESPONSIVE MÓVIL CON DETAILS/SUMMARY */
+
+/* El menú móvil permanece oculto en escritorio */
+.menu-movil {
+    display: none;
+}
+
+/* Texto disponible solo para lectores de pantalla */
+.menu-movil-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.menu-movil-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background-color: #172136;
+    color: #38BDF8;
+    border: 1px solid #26354B;
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-movil-boton::-webkit-details-marker {
+    display: none;
+}
+
+.menu-movil-boton:hover {
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+.menu-movil-boton:focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+}
+
+.menu-movil .icono-cerrar {
+    display: none;
+}
+
+.menu-movil[open] .icono-menu {
+    display: none;
+}
+
+.menu-movil[open] .icono-cerrar {
+    display: block;
+}
+
+.menu-movil-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    max-height: calc(100vh - var(--altura-cabecera));
+    max-height: calc(100dvh - var(--altura-cabecera));
+    padding: 6px 12px 10px;
+    overflow-y: auto;
+    background-color: #172136;
+    border-bottom: 1px solid #26354B;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 18px 32px rgba(2, 6, 23, 0.45);
+}
+
+.menu-movil-panel a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 12px;
+    color: #CBD5E1;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-movil-panel a:hover {
+    background-color: #1E293B;
+    color: #38BDF8;
+}
+
+.menu-movil-panel a:focus-visible {
+    background-color: #1E293B;
+    color: #38BDF8;
+    outline: 2px solid #38BDF8;
+    outline-offset: -2px;
+}
+
+.menu-movil-separador {
+    height: 1px;
+    margin: 3px 4px;
+    background-color: #26354B;
+}
+
+.menu-movil-social {
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    :root {
+        /* Altura compacta de la cabecera móvil para las anclas */
+        --altura-cabecera: 64px;
+    }
+
+    .cabecera {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .marca {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .logo {
+        flex-shrink: 0;
+        padding: 6px 8px;
+        font-size: 18px;
+        line-height: 1.2;
+    }
+
+    .marca-texto {
+        min-width: 0;
+        gap: 2px;
+    }
+
+    .marca-texto strong {
+        display: block;
+        overflow: hidden;
+        font-size: 15px;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .disponibilidad {
+        display: block;
+        overflow: hidden;
+        font-size: 11px;
+        line-height: 1.3;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* Se ocultan la navegación y los enlaces de escritorio */
+    .menu,
+    .enlaces-header {
+        display: none;
+    }
+
+    /* El menú móvil se muestra como botón a la derecha */
+    .menu-movil {
+        display: block;
+        flex-shrink: 0;
     }
 }
