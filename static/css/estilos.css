@@ -104,13 +104,6 @@ hr {
 
 /* 7. BOTONES */
 
-.botones {
-    display: flex;
-    gap: 12px;
-    margin-top: 28px;
-    flex-wrap: wrap;
-}
-
 .botones a {
     display: inline-block;
     padding: 14px 20px;
@@ -136,12 +129,6 @@ hr {
     background-color: #151E30;
     padding: 24px;
     border-radius: 12px;
-}
-
-.tarjeta-codigo h2 {
-    font-size: 16px;
-    color: #CBD5E1;
-    margin: 0 0 20px;
 }
 
 .tarjeta-codigo pre {
@@ -363,31 +350,6 @@ hr {
         gap: 15px;
     }
 }
-/* icono de git */
-.icono-git {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 54px;
-    height: 54px;
-
-    background-color: #1E293B;
-    color:  #F8FAFC;
-
-    border-radius: 8px;
-    text-decoration: none; 
-
-    transition: all 0.3s ease;
-}
-.icono-github:hover {
-    background-color: #38BDF8;
-    color: #0B1120;
-    transform: translateY(-3px);
-}
-
-
-
 /* CONTENEDOR DE BOTONES */
 
 .botones {
@@ -396,43 +358,6 @@ hr {
     gap: 14px;
     margin-top: 28px;
     flex-wrap: wrap;
-}
-
-/* ICONO DE GITHUB */
-
-.botones a.icono-github,
-.botones a.icono-github:visited {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    flex-shrink: 0;
-
-    background-color: #1E293B;
-    color: #F8FAFC;
-
-    border-radius: 8px;
-    text-decoration: none;
-
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
-}
-
-.botones a.icono-github svg {
-    display: block;
-    width: 26px;
-    height: 26px;
-    fill: currentColor;
-}
-
-.botones a.icono-github:hover {
-    background-color: #38BDF8;
-    color: #0B1120;
-    transform: translateY(-3px);
 }
 
 .botones a.enlace-sobre-mi,
@@ -468,55 +393,6 @@ hr {
     color: #F8FAFC;
     font-size: 42px;
     margin: 0 0 12px;
-}
-
-.sobre-mi-nombre {
-    color: #38BDF8;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 0 0 24px;
-}
-
-.sobre-mi-presentacion {
-    color: #CBD5E1;
-    font-size: 18px;
-    line-height: 1.6;
-    margin: 0 0 16px;
-}
-
-.sobre-mi-objetivo {
-    color: #C4B5FD;
-    font-size: 18px;
-    margin: 0 0 40px;
-}
-
-.tarjetas-sobre-mi {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 32px;
-    margin-bottom: 48px;
-}
-
-.tarjeta-sobre-mi {
-    background-color: #151E30;
-    border: 1px solid #26354B;
-    border-radius: 12px;
-    padding: 24px;
-    text-align: left;
-}
-
-.tarjeta-sobre-mi h2 {
-    color: #38BDF8;
-    font-size: 18px;
-    margin: 0 0 12px;
-}
-
-.tarjeta-sobre-mi p {
-    color: #CBD5E1;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
 }
 
 .enlace-inicio {
@@ -564,58 +440,13 @@ hr {
     margin: 0 0 32px;
 }
 
-.tarjetas-tecnologias {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 48px;
-}
-
-.tarjeta-tecnologia {
-    background-color: #151E30;
-    border: 1px solid #26354B;
-    border-radius: 12px;
-    padding: 24px;
-    text-align: left;
-}
-
-.tarjeta-tecnologia h2 {
-    color: #F8FAFC;
-    font-size: 20px;
-    margin: 0 0 8px;
-}
-
-.tecnologia-categoria {
-    display: inline-block;
-    color: #38BDF8;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.tarjeta-tecnologia p {
-    color: #CBD5E1;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 12px;
-}
-
 .tecnologia-estado {
     display: inline-block;
     color: #34D399;
     font-size: 13px;
 }
 
-@media (max-width: 900px) {
-    .tarjetas-tecnologias {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
-    .tarjetas-tecnologias {
-        grid-template-columns: 1fr;
-    }
-
     .tecnologias {
         padding: 40px 16px;
     }
@@ -1099,11 +930,6 @@ hr {
     color: #0B1120;
 }
 
-.estado-proximamente {
-    background-color: #38BDF8;
-    color: #0B1120;
-}
-
 .proyecto-descripcion {
     color: #CBD5E1;
     font-size: 15px;
@@ -1142,11 +968,6 @@ hr {
     text-decoration: underline;
 }
 
-.tarjeta-proximos {
-    border-style: dashed;
-    border-color: #38BDF8;
-}
-
 .resaltado {
     color: #38BDF8;
 }
@@ -1170,17 +991,7 @@ hr {
     }
 }
 
-@media (max-width: 900px) {
-    .tarjetas-sobre-mi {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
-    .tarjetas-sobre-mi {
-        grid-template-columns: 1fr;
-    }
-
     .sobre-mi {
         padding: 40px 16px;
     }
@@ -2275,14 +2086,6 @@ textarea:focus-visible {
 
 .hero .comentario {
     color: #64748B;
-}
-
-.hero .numero {
-    color: #FBBF24;
-}
-
-.hero .booleano {
-    color: #F472B6;
 }
 
 .hero .codigo-footer {

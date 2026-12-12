@@ -114,6 +114,12 @@ def ejecutar_desarrollo():
     # CSP de desarrollo: permite la recarga automática de LiveReload.
     app.config["ENTORNO"] = "desarrollo"
 
+    # Recarga de plantillas Jinja2 sin reiniciar el proceso.
+    # Se activa solo aquí: Waitress importa la app sin llamar a esta función,
+    # así que producción conserva el almacenamiento en caché y debug=False.
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
+    app.jinja_env.auto_reload = True
+
     # Importación local: producción no necesita ni carga livereload.
     from livereload import Server
 
