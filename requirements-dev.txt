@@ -1,0 +1,4 @@
+# Dependencias de desarrollo
+# Instalación: pip install -r requirements-dev.txt
+-r requirements.txt
+livereload==2.7.1

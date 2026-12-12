@@ -68,7 +68,7 @@
         <!-- ENLACES PROFESIONALES -->
         <div class="enlaces-header">
             <a class="github-header"
-               href="https://github.com"
+               href="{{ contacto.github }}"
                target="_blank"
                rel="noopener noreferrer">
                 GitHub
@@ -138,7 +138,7 @@
                 <span class="menu-movil-separador" aria-hidden="true"></span>
 
                 <a class="menu-movil-social"
-                   href="https://github.com"
+                   href="{{ contacto.github }}"
                    target="_blank"
                    rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -176,6 +176,9 @@
         {% block contenido %}
         {% endblock %}
     </main>
+
+    <!-- Cierre automático del menú móvil al seleccionar un enlace -->
+    <script src="{{ url_for('static', filename='js/menu-movil.js') }}" defer></script>
 
 </body>
 </html>

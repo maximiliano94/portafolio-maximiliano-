@@ -1215,6 +1215,9 @@ hr {
     position: sticky;
     top: 0;
     z-index: 1000;
+    /* Una sola fila: el menú móvil sustituye al de escritorio antes de que envuelva */
+    flex-wrap: nowrap;
+    justify-content: space-between;
     background-color: rgba(11, 17, 32, 0.96);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -1476,23 +1479,21 @@ body {
     max-width: 600px;
 }
 
+/* Misma jerarquía tipográfica que el resto de secciones */
 .tecnologias .seccion-rotulo {
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: 12px;
 }
 
 .tecnologias-titulo {
     color: #F8FAFC;
-    font-size: 32px;
-    line-height: 1.15;
+    font-size: 42px;
     letter-spacing: -0.02em;
-    margin: 6px 0 8px;
+    margin: 0 0 12px;
 }
 
 .tecnologias-presentacion {
     color: #94A3B8;
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.6;
     margin: 0;
 }
@@ -1773,19 +1774,14 @@ textarea:focus-visible {
 
     .menu {
         gap: 10px 14px;
+        /* Las seis entradas se mantienen en una sola línea */
+        flex-wrap: nowrap;
     }
 }
 
 @media (max-width: 900px) {
     .sobre-mi-layout {
         grid-template-columns: 1fr;
-    }
-}
-
-/* El menú se envuelve en dos líneas a partir de aquí */
-@media (max-width: 899px) {
-    :root {
-        --altura-cabecera: 120px;
     }
 }
 
@@ -2459,9 +2455,9 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     :root {
-        /* Altura compacta de la cabecera móvil para las anclas */
+        /* Altura compacta de la cabecera con menú móvil para las anclas */
         --altura-cabecera: 64px;
     }
 
