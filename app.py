@@ -1,4 +1,5 @@
 
+import os
 from pathlib import Path
 
 from flask import Flask, redirect, render_template, url_for
@@ -10,6 +11,50 @@ app = Flask(__name__)
 # La app no usa el depurador de Flask: LiveReload cubre el desarrollo local.
 # Esto evita que una variable FLASK_DEBUG=1 active debug en producción.
 app.config["DEBUG"] = False
+
+# URL pública opcional. Sin dominio definitivo no se emiten canonical ni og:url.
+app.config["SITE_URL"] = os.environ.get("PORTAFOLIO_SITE_URL", "").strip().rstrip("/")
+
+# Entorno lógico de ejecución: "desarrollo" habilita la CSP que necesita LiveReload.
+app.config["ENTORNO"] = "produccion"
+
+
+def politica_seguridad_contenido():
+    """CSP ajustada a los recursos reales: CSS, JS e imágenes locales."""
+    directivas = [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'none'",
+        "form-action 'self'",
+        "img-src 'self' data:",
+        "style-src 'self'",
+        "font-src 'self'",
+        "script-src 'self'",
+        "connect-src 'self'",
+    ]
+
+    if app.config.get("ENTORNO") == "desarrollo":
+        # LiveReload inserta un script inline y abre un WebSocket en localhost.
+        reemplazos = {
+            "script-src 'self'": "script-src 'self' 'unsafe-inline'",
+            "connect-src 'self'": (
+                "connect-src 'self' ws://localhost:5001 ws://127.0.0.1:5001"
+            ),
+        }
+        directivas = [reemplazos.get(directiva, directiva) for directiva in directivas]
+
+    return "; ".join(directivas)
+
+
+@app.after_request
+def cabeceras_seguridad(respuesta):
+    """Cabeceras de seguridad para todas las respuestas, incluidas las estáticas."""
+    respuesta.headers["X-Content-Type-Options"] = "nosniff"
+    respuesta.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    respuesta.headers["X-Frame-Options"] = "DENY"
+    respuesta.headers["Content-Security-Policy"] = politica_seguridad_contenido()
+    return respuesta
 
 
 @app.context_processor
@@ -66,6 +111,9 @@ def contacto_page():
 # Servidor de desarrollo con recarga automática (solo uso local)
 def ejecutar_desarrollo():
     """Inicia LiveReload en el puerto 5001 para desarrollo local."""
+    # CSP de desarrollo: permite la recarga automática de LiveReload.
+    app.config["ENTORNO"] = "desarrollo"
+
     # Importación local: producción no necesita ni carga livereload.
     from livereload import Server
 

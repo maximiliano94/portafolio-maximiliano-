@@ -8,6 +8,38 @@
 
     <title>Portafolio | Maximiliano Jara</title>
 
+    {% set sitio_url = config.SITE_URL %}
+    {% set descripcion = "Portafolio profesional de Maximiliano Jara, desarrollador en formación y futuro IA Engineer. Proyectos con Python, Flask, Jinja2, HTML y CSS y ruta de aprendizaje real." %}
+    {% set imagen_social = url_for('static', filename='images/portafolio-preview.webp') %}
+
+    <meta name="description" content="{{ descripcion }}">
+
+    {% if sitio_url %}
+    <link rel="canonical" href="{{ sitio_url }}{{ url_for('index') }}">
+    {% endif %}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Portafolio | Maximiliano Jara">
+    <meta property="og:title" content="Portafolio | Maximiliano Jara">
+    <meta property="og:description" content="{{ descripcion }}">
+    {% if sitio_url %}
+    <meta property="og:url" content="{{ sitio_url }}{{ url_for('index') }}">
+    {% endif %}
+    <meta property="og:image"
+          content="{% if sitio_url %}{{ sitio_url }}{{ imagen_social }}{% else %}{{ imagen_social }}{% endif %}">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Vista previa del portafolio de Maximiliano Jara">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portafolio | Maximiliano Jara">
+    <meta name="twitter:description" content="{{ descripcion }}">
+    <meta name="twitter:image"
+          content="{% if sitio_url %}{{ sitio_url }}{{ imagen_social }}{% else %}{{ imagen_social }}{% endif %}">
+
     <link rel="icon"
           type="image/svg+xml"
           href="{{ url_for('static', filename='favicon.svg') }}">
@@ -17,6 +49,9 @@
 </head>
 
 <body>
+
+    <!-- Accesibilidad: primer enlace navegable, visible solo con el teclado -->
+    <a class="saltar-contenido" href="#contenido-principal">Saltar al contenido</a>
 
     <!-- CABECERA PRINCIPAL -->
     <header class="cabecera">
@@ -172,7 +207,7 @@
     </header>
 
     <!-- CONTENIDO DE CADA PÁGINA -->
-    <main>
+    <main id="contenido-principal" tabindex="-1">
         {% block contenido %}
         {% endblock %}
     </main>

@@ -2,7 +2,7 @@
   <div class="aprendizaje-contenido">
     <header class="seccion-encabezado">
       <span class="seccion-rotulo">04 · Aprendizaje</span>
-      <h1 class="aprendizaje-titulo">Mi Aprendizaje</h1>
+      <h2 class="aprendizaje-titulo">Mi Aprendizaje</h2>
       <p class="aprendizaje-presentacion">
         Mi proceso de aprendizaje en programación y mi preparación para convertirme
         en IA Engineer.
@@ -15,7 +15,7 @@
         <div class="aprendizaje-encabezado">
           <div class="aprendizaje-titulo-grupo">
             <span class="etapa-numero" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
-            <h2>{{ etapa.titulo }}</h2>
+            <h3>{{ etapa.titulo }}</h3>
           </div>
           {% if etapa.estado == "En aprendizaje" %}
           <span class="estado-aprendizaje estado-celeste">{{ etapa.estado }}</span>

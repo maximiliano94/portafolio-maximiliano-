@@ -739,7 +739,7 @@ hr {
     border-color: rgba(71, 85, 105, 0.45);
 }
 
-.tarjeta-aprendizaje h2 {
+.tarjeta-aprendizaje h3 {
     color: #F8FAFC;
     font-size: 19px;
     line-height: 1.3;
@@ -874,7 +874,7 @@ hr {
     flex-shrink: 0;
 }
 
-.tarjeta-contacto h2 {
+.tarjeta-contacto h3 {
     color: #F8FAFC;
     font-size: 18px;
     margin: 0;
@@ -1066,7 +1066,7 @@ hr {
     margin-bottom: 12px;
 }
 
-.tarjeta-top h2 {
+.tarjeta-top h3 {
     color: #F8FAFC;
     font-size: 20px;
     margin: 0;
@@ -1078,7 +1078,7 @@ hr {
     flex-shrink: 0;
 }
 
-.tarjeta-proyecto h2 {
+.tarjeta-proyecto h3 {
     color: #F8FAFC;
     font-size: 20px;
     margin: 0 0 12px;
@@ -1575,7 +1575,7 @@ body {
     color: #38BDF8;
 }
 
-.categoria-cabecera > h2 {
+.categoria-cabecera > h3 {
     flex: 1;
     margin: 0;
     color: #F8FAFC;
@@ -1653,7 +1653,7 @@ body {
     border-radius: 8px;
 }
 
-.categoria-informacion h3 {
+.categoria-informacion h4 {
     margin: 0 0 4px;
     color: #E2E8F0;
     font-family: inherit;
@@ -1983,7 +1983,7 @@ textarea:focus-visible {
     color: #64748B;
 }
 
-.proximos-encabezado h2 {
+.proximos-encabezado h3 {
     color: #94A3B8;
     font-size: 15px;
     font-weight: 600;
@@ -2046,7 +2046,7 @@ textarea:focus-visible {
         gap: 8px 10px;
     }
 
-    .tarjeta-aprendizaje h2 {
+    .tarjeta-aprendizaje h3 {
         font-size: 17px;
     }
 
@@ -2062,7 +2062,7 @@ textarea:focus-visible {
     box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
 }
 
-.tarjeta-contacto-destacada h2 {
+.tarjeta-contacto-destacada h3 {
     color: var(--color-acento);
 }
 
@@ -2515,4 +2515,39 @@ textarea:focus-visible {
         display: block;
         flex-shrink: 0;
     }
+}
+
+/* 18. ACCESIBILIDAD: ENLACE PARA SALTAR AL CONTENIDO */
+
+.saltar-contenido {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background-color: #38BDF8;
+    color: #0B1120;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    /* Fuera de pantalla hasta recibir el foco del teclado */
+    transform: translateY(calc(-100% - 16px));
+    transition: transform 0.2s ease;
+}
+
+.saltar-contenido:focus {
+    transform: translateY(0);
+    outline: 3px solid #F8FAFC;
+    outline-offset: 2px;
+}
+
+/* El contenido principal queda libre de la cabecera al saltar */
+#contenido-principal {
+    scroll-margin-top: calc(var(--altura-cabecera) + 16px);
+}
+
+/* El foco programático en main no añade un contorno visual */
+#contenido-principal:focus {
+    outline: none;
 }
