@@ -5,7 +5,7 @@ perfil, tecnologías en aprendizaje, proyectos, ruta de aprendizaje y contacto e
 una sola página con navegación por anclas, diseño oscuro responsive y contenido
 generado dinámicamente desde Python.
 
-![Vista previa del portafolio](static/images/portafolio-preview.webp)
+![Vista previa del portafolio](public/static/images/portafolio-preview.webp)
 
 ---
 
@@ -102,15 +102,12 @@ desarrolló y verificó el proyecto.
 - La CSP de producción solo permite recursos propios (`'self'`). La de
   desarrollo añade lo mínimo que necesita LiveReload.
 
-### Formulario de contacto
+### Contacto
 
-El formulario está **deshabilitado a propósito**: los campos se envuelven en
-`<fieldset disabled>` y el botón también está deshabilitado. Se muestra como
-vista previa del diseño y **no envía datos**. Habilitarlo requeriría una ruta
-`POST`, validación en servidor, protección CSRF y limitación de intentos.
-
-Mientras tanto, el contacto se realiza por correo electrónico, GitHub y
-LinkedIn.
+La sección de contacto muestra un texto profesional y el correo electrónico
+como texto visible y seleccionable. No incluye formulario, campos, botones,
+enlaces `mailto` ni iconos interactivos. Las demás vías profesionales (GitHub y
+LinkedIn) siguen disponibles en la cabecera del sitio.
 
 ## Estructura de carpetas
 
@@ -122,13 +119,17 @@ portafolio-maximiliano-/
 ├── requirements.txt            Dependencias de producción
 ├── requirements-dev.txt        Dependencias de desarrollo (incluye LiveReload)
 ├── README.md                   Documentación del proyecto
+├── vercel.json                 Configuración de Vercel (función, plantillas y cabeceras)
+├── .python-version             Versión de Python para Vercel (3.13)
+├── .vercelignore               Archivos excluidos del despliegue
 ├── .gitignore                  Excluye entornos virtuales, caché, .env y bases de datos
-├── static/
-│   ├── css/estilos.css         Estilos del sitio y ajustes responsive
-│   ├── js/menu-movil.js        Cierre automático del menú móvil
-│   ├── images/
-│   │   └── portafolio-preview.webp   Captura real para la vista previa social
-│   └── favicon.svg             Icono del sitio
+├── public/
+│   └── static/                 Archivos estáticos servidos por el CDN de Vercel
+│       ├── css/estilos.css     Estilos del sitio y ajustes responsive
+│       ├── js/menu-movil.js    Cierre automático del menú móvil
+│       ├── images/
+│       │   └── portafolio-preview.webp   Captura real para la vista previa social
+│       └── favicon.svg         Icono del sitio
 └── templates/
     ├── base.html               Cabecera, metadatos, enlace de salto y pie de página
     ├── index.html              Página One Page que incluye las seis secciones
@@ -248,13 +249,63 @@ Notas:
   Waitress, Jinja2 mantiene el almacenamiento en caché.
 - La CSP de producción no incluye `'unsafe-inline'`.
 
+## Despliegue en Vercel
+
+El proyecto está preparado para la detección automática de Flask de Vercel.
+Vercel localiza `app.py` en la raíz y expone la instancia `app` como una única
+función; no se necesita `api/index.py` ni un comando de arranque.
+
+Configuración incluida en el repositorio:
+
+| Archivo | Función |
+|---|---|
+| `vercel.json` | Incluye `templates/**` en la función, excluye archivos de desarrollo y añade cabeceras a `/static/**` |
+| `.python-version` | Fija Python 3.13, la versión usada en desarrollo |
+| `.vercelignore` | Evita subir entornos virtuales, caché, `.env`, `perfil.py` y `requirements-dev.txt` |
+
+Los estáticos viven en `public/static/`, porque Vercel sirve `public/**` desde su
+CDN e ignora `app.static_folder`. Flask se configura con
+`static_folder="public/static"`, de modo que en local las URLs siguen siendo
+`/static/...` y coinciden con las de Vercel.
+
+### Configuración del proyecto en Vercel
+
+- **Framework Preset:** Flask (se detecta automáticamente).
+- **Root Directory:** la raíz del repositorio.
+- **Build Command:** vacío.
+- **Output Directory:** vacío.
+- **Install Command:** `pip install -r requirements.txt` (valor por defecto).
+- **Production Branch:** `produccion`.
+- **Variable de entorno:** `PORTAFOLIO_SITE_URL` con el dominio final, cuando
+  exista. Sin ella no se emiten `canonical` ni `og:url`.
+
+`waitress` permanece en `requirements.txt` para producción local, pero Vercel no
+lo usa: la plataforma ejecuta la aplicación con su propio runtime WSGI.
+LiveReload solo se importa dentro de `ejecutar_desarrollo()`, por lo que no se
+carga en Vercel.
+
+### Comandos de despliegue
+
+Con Vercel CLI instalado y el proyecto enlazado:
+
+```bash
+vercel          # despliegue de previsualización
+vercel --prod   # despliegue de producción
+```
+
+También puedes importar el repositorio desde el panel de Vercel y seleccionar la
+rama `produccion` como rama de producción.
+
+> El despliegue todavía no se ha verificado en Vercel. Este README no afirma que
+> el sitio esté publicado ni incluye una URL pública.
+
 ## Captura de pantalla
 
 Vista previa real de la página de inicio, usada también como imagen social:
 
-![Captura del portafolio de Maximiliano Jara](static/images/portafolio-preview.webp)
+![Captura del portafolio de Maximiliano Jara](public/static/images/portafolio-preview.webp)
 
-Archivo: `static/images/portafolio-preview.webp` (1280 × 720).
+Archivo: `public/static/images/portafolio-preview.webp` (1280 × 720).
 
 ## Estado del proyecto
 
@@ -267,12 +318,13 @@ secciones se alimentan de datos reales.
 | Diseño responsive y menú móvil | Completado |
 | Contenido dinámico con Jinja2 | Completado |
 | Accesibilidad, SEO y cabeceras | Completado |
-| Formulario de contacto | Deshabilitado (vista previa) |
-| Publicación en Vercel | En preparación, sin URL pública |
+| Contacto | Texto profesional y correo visible, sin formulario |
+| Publicación en Vercel | Configuración preparada, pendiente de verificar en Vercel |
 
-La publicación en Vercel está en preparación. Todavía **no hay configuración de
-despliegue ni URL pública confirmadas**, por lo que este README no documenta un
-entorno desplegado.
+La configuración para Vercel (`vercel.json`, `.python-version` y estáticos en
+`public/static/`) está preparada y validada localmente. **Todavía no se ha
+desplegado ni verificado en Vercel**, por lo que no existe una URL pública
+confirmada.
 
 ## Autor y enlaces profesionales
 

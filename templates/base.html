@@ -212,6 +212,9 @@
         {% endblock %}
     </main>
 
+    <!-- PIE DE PÁGINA: fuera del contenido principal y a todo el ancho -->
+    {% include "partials/_footer.html" %}
+
     <!-- Cierre automático del menú móvil al seleccionar un enlace -->
     <script src="{{ url_for('static', filename='js/menu-movil.js') }}" defer></script>
 

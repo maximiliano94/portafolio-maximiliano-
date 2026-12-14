@@ -1,0 +1,13 @@
+# Archivos que no necesitan subirse a Vercel
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.log
+*.tmp
+perfil.py
+requirements-dev.txt

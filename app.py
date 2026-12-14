@@ -1,12 +1,21 @@
 
 import os
+from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, redirect, render_template, url_for
+from flask import (
+    Flask,
+    redirect,
+    render_template,
+    url_for,
+)
+
 from datos import perfil, tecnologias as lista_tecnologias, categorias_tecnologias, proyectos as lista_proyectos, aprendizaje as lista_aprendizaje, contacto
 
-# Crear aplicación Flask
-app = Flask(__name__)
+# Crear aplicación Flask.
+# Vercel ignora app.static_folder y sirve public/** desde su CDN.
+# Al situar los estáticos en public/static, las URLs /static/... no cambian.
+app = Flask(__name__, static_folder="public/static")
 
 # La app no usa el depurador de Flask: LiveReload cubre el desarrollo local.
 # Esto evita que una variable FLASK_DEBUG=1 active debug en producción.
@@ -71,6 +80,8 @@ def utilidades_plantillas():
         "archivo_estatico_existe": archivo_estatico_existe,
         # Disponible en cualquier plantilla, incluida la cabecera.
         "contacto": contacto,
+        # Año actual para el footer: se calcula en el servidor, no en JS.
+        "anio_actual": datetime.now().year,
     }
 
 
@@ -108,6 +119,7 @@ def aprendizaje():
 def contacto_page():
     return redirect(url_for("index") + "#contacto")
 
+
 # Servidor de desarrollo con recarga automática (solo uso local)
 def ejecutar_desarrollo():
     """Inicia LiveReload en el puerto 5001 para desarrollo local."""
@@ -129,10 +141,10 @@ def ejecutar_desarrollo():
     server.watch("templates/**/*.html")
 
     # Vigilar cambios en CSS
-    server.watch("static/**/*.css")
+    server.watch("public/static/**/*.css")
 
     # Vigilar cambios en JavaScript
-    server.watch("static/**/*.js")
+    server.watch("public/static/**/*.js")
 
     # Vigilar cambios en Python
     server.watch("app.py")

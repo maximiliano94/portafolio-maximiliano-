@@ -666,137 +666,19 @@ hr {
     margin: 0 0 24px;
 }
 
-.tarjetas-contacto {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 32px;
-}
-
-@media (max-width: 900px) {
-    .tarjetas-contacto {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .tarjetas-contacto {
-        grid-template-columns: 1fr;
-    }
-}
-
-.tarjeta-contacto {
+.contacto-correo {
+    display: inline-block;
+    margin: 0;
+    padding: 14px 22px;
     background-color: #172136;
     border: 1px solid #26354B;
-    border-radius: 14px;
-    padding: 24px;
-    text-align: left;
-}
-
-.tarjeta-contacto-encabezado {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.icono-contacto {
+    border-radius: 10px;
     color: #38BDF8;
-    flex-shrink: 0;
-}
-
-.tarjeta-contacto h3 {
-    color: #F8FAFC;
     font-size: 18px;
-    margin: 0;
-}
-
-.tarjeta-contacto p,
-.tarjeta-contacto a {
-    color: #CBD5E1;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
-    text-decoration: none;
-}
-
-.tarjeta-contacto a {
-    color: #38BDF8;
-}
-
-.tarjeta-contacto a:hover {
-    text-decoration: underline;
-}
-
-.formulario-contacto {
-    background-color: #172136;
-    border: 1px solid #26354B;
-    border-radius: 14px;
-    padding: 24px;
-    text-align: left;
-    margin-bottom: 32px;
-}
-
-.aviso-formulario {
-    color: #38BDF8;
-    font-size: 14px;
-    margin: 0 0 16px;
-}
-
-.formulario-contacto fieldset {
-    border: none;
-    padding: 0;
-    margin: 0;
-}
-
-.campo {
-    margin-bottom: 16px;
-}
-
-.campo label {
-    display: block;
-    color: #F8FAFC;
-    font-size: 14px;
-    margin-bottom: 6px;
-}
-
-.campo input,
-.campo textarea {
-    width: 100%;
-    background-color: #0B1120;
-    border: 1px solid #26354B;
-    border-radius: 8px;
-    padding: 12px;
-    color: #F8FAFC;
-    font-family: inherit;
-    font-size: 15px;
-}
-
-.campo input:focus,
-.campo textarea:focus {
-    outline: none;
-    border-color: #38BDF8;
-}
-
-.campo textarea {
-    resize: vertical;
-}
-
-.boton-enviar {
-    background-color: #38BDF8;
-    color: #0B1120;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-.formulario-contacto fieldset:disabled input,
-.formulario-contacto fieldset:disabled textarea {
-    opacity: 0.7;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
 }
 
 @media (max-width: 768px) {
@@ -813,15 +695,6 @@ hr {
         margin-inline: auto;
     }
 
-    .tarjetas-contacto {
-        gap: 16px;
-    }
-
-    .tarjeta-contacto,
-    .formulario-contacto {
-        padding: 20px;
-    }
-
     .contacto-presentacion {
         font-size: 16px;
     }
@@ -836,26 +709,9 @@ hr {
         font-size: 28px;
     }
 
-    .tarjetas-contacto {
-        grid-template-columns: 1fr;
-    }
-
-    .tarjeta-contacto,
-    .formulario-contacto {
-        padding: 16px;
-    }
-
-    .campo input,
-    .campo textarea {
+    .contacto-correo {
+        padding: 12px 16px;
         font-size: 16px;
-    }
-
-    .boton-enviar {
-        width: 100%;
-    }
-
-    .contacto .enlace-inicio {
-        width: 100%;
     }
 }
 
@@ -1668,6 +1524,27 @@ textarea:focus-visible {
     }
 }
 
+/*
+ * Contacto cierra la página antes del footer: se reduce solo el aire
+ * inferior para que el correo no quede demasiado separado del pie.
+ * El resto del padding de la sección se mantiene.
+ */
+.contacto {
+    padding-bottom: 48px;
+}
+
+@media (max-width: 768px) {
+    .contacto {
+        padding-bottom: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contacto {
+        padding-bottom: 32px;
+    }
+}
+
 /* 16. AJUSTES FINALES DE CONTENIDO Y JERARQUÍA */
 
 /* Rótulos y encabezados comunes */
@@ -1865,51 +1742,6 @@ textarea:focus-visible {
         min-width: 32px;
         height: 26px;
     }
-}
-
-/* Contacto: correo destacado y formulario claramente deshabilitado */
-.tarjeta-contacto-destacada {
-    border-color: var(--color-acento);
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
-}
-
-.tarjeta-contacto-destacada h3 {
-    color: var(--color-acento);
-}
-
-.formulario-no-habilitado {
-    margin-bottom: 20px;
-    padding: 16px 20px;
-    background-color: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-radius: 12px;
-    text-align: left;
-}
-
-.formulario-no-habilitado strong {
-    display: block;
-    color: var(--color-acento);
-    margin-bottom: 6px;
-}
-
-.formulario-no-habilitado p {
-    color: var(--color-texto-suave);
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-.formulario-no-habilitado a {
-    color: var(--color-acento);
-}
-
-/* El botón de envío también se ve claramente inactivo */
-.boton-enviar:disabled,
-.formulario-contacto fieldset:disabled .boton-enviar {
-    background-color: #334155;
-    color: #94A3B8;
-    opacity: 1;
-    cursor: not-allowed;
 }
 
 /* 18. INICIO (HERO) — DISTRIBUCIÓN COMPACTA */
@@ -2353,4 +2185,48 @@ textarea:focus-visible {
 /* El foco programático en main no añade un contorno visual */
 #contenido-principal:focus {
     outline: none;
+}
+
+/* 19. PIE DE PÁGINA */
+
+.pie-pagina {
+    width: 100%;
+    background-color: var(--color-fondo);
+    /* Línea superior fina con el color de acento del sitio */
+    border-top: 1px solid var(--color-acento);
+    padding: 28px 24px;
+}
+
+.pie-contenido {
+    max-width: var(--ancho-maximo);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.pie-pagina p {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Segunda línea: un punto más discreta */
+.pie-pagina .pie-tecnologia {
+    margin-top: 6px;
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .pie-pagina {
+        padding: 24px 16px;
+    }
+
+    .pie-pagina p {
+        font-size: 13px;
+    }
+
+    .pie-pagina .pie-tecnologia {
+        font-size: 12px;
+    }
 }
