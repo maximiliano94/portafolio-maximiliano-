@@ -150,6 +150,75 @@ aprendizaje = [
     }
 ]
 
+# Servicios informáticos: actividad complementaria al objetivo profesional.
+servicios = [
+    {
+        "titulo": "Formateo e instalación de Windows",
+        "descripcion": "Instalación del sistema operativo, controladores y actualizaciones básicas.",
+        "precio": "$19.990",
+        "modalidad": "Presencial.",
+        "destacado": False
+    },
+    {
+        "titulo": "Instalación y configuración de programas",
+        "descripcion": "Instalación, actualización y configuración de aplicaciones según las necesidades del usuario.",
+        "precio": "$9.990",
+        "modalidad": "Presencial y remota.",
+        "destacado": False
+    },
+    {
+        "titulo": "Optimización de computadores",
+        "descripcion": "Revisión de programas de inicio, procesos, configuración del sistema y consumo de recursos.",
+        "precio": "$14.990",
+        "modalidad": "Presencial y remota.",
+        "destacado": False
+    },
+    {
+        "titulo": "Optimización de PC Gamer",
+        "descripcion": "Configuración de Windows, controladores gráficos y ajustes de rendimiento para videojuegos.",
+        "precio": "$19.990",
+        "modalidad": "Presencial y remota.",
+        "destacado": True
+    },
+    {
+        "titulo": "Eliminación de malware",
+        "descripcion": "Diagnóstico y limpieza de software malicioso mediante herramientas de seguridad.",
+        "precio": "$14.990",
+        "modalidad": "Presencial y remota.",
+        "destacado": False
+    },
+    {
+        "titulo": "Respaldo de información",
+        "descripcion": "Respaldo de archivos personales en dispositivos o ubicaciones autorizadas por el cliente.",
+        "precio": "$9.990",
+        "modalidad": "Presencial y remota, según cantidad de datos y acceso disponible.",
+        "destacado": False
+    },
+    {
+        "titulo": "Soporte técnico general",
+        "descripcion": "Diagnóstico y resolución de problemas comunes de Windows, configuración de programas y errores de software.",
+        "precio": "$9.990",
+        "modalidad": "Presencial y remota.",
+        "destacado": False
+    }
+]
+
+# Etapas del proceso de trabajo de los servicios informáticos.
+pasos_servicios = [
+    {
+        "titulo": "Diagnóstico",
+        "descripcion": "Reviso el problema y explico las alternativas disponibles."
+    },
+    {
+        "titulo": "Cotización",
+        "descripcion": "Informo el costo antes de intervenir el computador."
+    },
+    {
+        "titulo": "Entrega",
+        "descripcion": "Compruebo el funcionamiento y explico los cambios realizados."
+    }
+]
+
 contacto = {
     "email": "maximiliano.jara_2803@hotmail.cl",
     "github": "https://github.com/maximiliano94",

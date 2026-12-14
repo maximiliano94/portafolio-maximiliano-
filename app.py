@@ -10,7 +10,16 @@ from flask import (
     url_for,
 )
 
-from datos import perfil, tecnologias as lista_tecnologias, categorias_tecnologias, proyectos as lista_proyectos, aprendizaje as lista_aprendizaje, contacto
+from datos import (
+    perfil,
+    tecnologias as lista_tecnologias,
+    categorias_tecnologias,
+    proyectos as lista_proyectos,
+    aprendizaje as lista_aprendizaje,
+    servicios as lista_servicios,
+    pasos_servicios as lista_pasos_servicios,
+    contacto,
+)
 
 # Crear aplicación Flask.
 # Vercel ignora app.static_folder y sirve public/** desde su CDN.
@@ -95,6 +104,8 @@ def index():
         categorias_tecnologias=categorias_tecnologias,
         proyectos=lista_proyectos,
         aprendizaje=lista_aprendizaje,
+        servicios=lista_servicios,
+        pasos_servicios=lista_pasos_servicios,
         contacto=contacto,
     )
 

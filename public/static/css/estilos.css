@@ -1428,7 +1428,7 @@ textarea:focus-visible {
 }
 
 /* Ajustes responsive */
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
     /* La cabecera mide 68 px en este rango */
     :root {
         --altura-cabecera: 68px;
@@ -1441,7 +1441,7 @@ textarea:focus-visible {
 
     .menu {
         gap: 10px 14px;
-        /* Las seis entradas se mantienen en una sola línea */
+        /* Las siete entradas se mantienen en una sola línea */
         flex-wrap: nowrap;
     }
 }
@@ -2090,7 +2090,7 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     :root {
         /* Altura compacta de la cabecera con menú móvil para las anclas */
         --altura-cabecera: 64px;
@@ -2228,5 +2228,234 @@ textarea:focus-visible {
 
     .pie-pagina .pie-tecnologia {
         font-size: 12px;
+    }
+}
+
+/* 20. SERVICIOS INFORMÁTICOS */
+
+/* La sección comparte el ancho y el aire vertical del resto de la página */
+.servicios {
+    display: block;
+    max-width: var(--ancho-maximo);
+    min-height: auto;
+    margin-inline: auto;
+    padding: var(--espacio-seccion) 24px;
+}
+
+.servicios-contenido {
+    max-width: var(--ancho-contenido);
+    width: 100%;
+    margin-inline: auto;
+}
+
+.servicios-titulo {
+    color: var(--color-texto);
+    font-size: 42px;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+}
+
+.servicios-presentacion {
+    max-width: 760px;
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.servicios-presentacion + .servicios-presentacion {
+    margin-top: 10px;
+}
+
+/* Rejilla de siete tarjetas: cuatro columnas en escritorio */
+.tarjetas-servicios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 22px;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+.servicio-titulo {
+    margin: 0;
+    color: var(--color-texto);
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.servicio-descripcion {
+    flex: 1 1 auto;
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* El precio y la modalidad se alinean al pie de cada tarjeta */
+.servicio-precio {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    color: var(--color-acento);
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.servicio-precio-etiqueta {
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.servicio-modalidad {
+    margin: 0;
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.servicio-modalidad-etiqueta {
+    color: var(--color-texto-suave);
+    font-weight: bold;
+}
+
+/* PC Gamer: solo un acento celeste discreto, sin promesas de rendimiento */
+.tarjeta-servicio-destacada {
+    background-color: #16273D;
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+/* Aviso de precios referenciales */
+.servicios-nota {
+    margin: 24px 0 0;
+    padding: 16px 18px;
+    background-color: #151B2B;
+    border-left: 3px solid var(--color-acento);
+    border-radius: 8px;
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Proceso de trabajo */
+.servicios-proceso {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.servicios-proceso-titulo {
+    margin: 0;
+    color: var(--color-texto);
+    font-size: 24px;
+    letter-spacing: -0.01em;
+}
+
+.pasos-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.paso-servicio {
+    padding: 20px;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+.paso-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 12px;
+    color: var(--color-acento);
+    background-color: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.paso-servicio h4 {
+    margin: 0 0 6px;
+    color: var(--color-texto);
+    font-size: 17px;
+}
+
+.paso-servicio p {
+    margin: 0;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.servicios-aviso {
+    margin: 20px 0 0;
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive de Servicios */
+@media (max-width: 1100px) {
+    .tarjetas-servicios {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .tarjetas-servicios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pasos-servicios {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .servicios {
+        padding: var(--espacio-seccion) 16px;
+    }
+
+    .servicios-titulo {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .tarjetas-servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .servicios-titulo {
+        font-size: 30px;
+    }
+
+    .servicios-presentacion {
+        font-size: 16px;
     }
 }

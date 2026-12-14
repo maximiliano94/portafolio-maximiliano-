@@ -1,9 +1,9 @@
 # Portafolio profesional — Maximiliano Jara García
 
 Portafolio personal **One Page** desarrollado con Python, Flask y Jinja2. Reúne
-perfil, tecnologías en aprendizaje, proyectos, ruta de aprendizaje y contacto en
-una sola página con navegación por anclas, diseño oscuro responsive y contenido
-generado dinámicamente desde Python.
+perfil, tecnologías en aprendizaje, proyectos, ruta de aprendizaje, servicios
+informáticos y contacto en una sola página con navegación por anclas, diseño
+oscuro responsive y contenido generado dinámicamente desde Python.
 
 ![Vista previa del portafolio](public/static/images/portafolio-preview.webp)
 
@@ -12,9 +12,9 @@ generado dinámicamente desde Python.
 ## Descripción
 
 Sitio web personal pensado como carta de presentación profesional. Está
-construido sobre Flask y Jinja2: los datos de perfil, tecnologías, proyectos y
-aprendizaje viven en `datos.py` y las plantillas los renderizan mediante ciclos y
-condicionales, sin duplicar contenido en el HTML.
+construido sobre Flask y Jinja2: los datos de perfil, tecnologías, proyectos,
+aprendizaje, servicios y contacto viven en `datos.py` y las plantillas los
+renderizan mediante ciclos y condicionales, sin duplicar contenido en el HTML.
 
 El proyecto combina una interfaz estática y ligera (HTML5, CSS3 y un único
 script de 16 líneas) con una capa de servidor que aplica cabeceras de seguridad
@@ -27,6 +27,8 @@ frontend.
   objetivo de convertirse en **IA Engineer**.
 - Documentar la ruta de aprendizaje real: Python, Flask, Jinja2, Git y GitHub.
 - Mostrar proyectos prácticos construidos mientras se aprende.
+- Presentar los **servicios informáticos** como actividad complementaria:
+  instalación, configuración, optimización y soporte de software.
 - Facilitar el contacto profesional por correo, GitHub y LinkedIn.
 - Servir como ejercicio de buenas prácticas: accesibilidad, SEO, seguridad y
   separación entre datos, lógica y presentación.
@@ -52,8 +54,8 @@ desarrolló y verificó el proyecto.
 
 ### One Page y navegación
 
-- Seis secciones con IDs únicos: **Inicio**, **Sobre mí**, **Tecnologías**,
-  **Proyectos**, **Aprendizaje** y **Contacto**.
+- Siete secciones con IDs únicos: **Inicio**, **Sobre mí**, **Tecnologías**,
+  **Proyectos**, **Aprendizaje**, **Servicios** y **Contacto**.
 - Navegación por anclas desde la cabecera y desde el menú móvil.
 - Desplazamiento suave (`scroll-behavior: smooth`), desactivado automáticamente
   cuando el sistema pide movimiento reducido (`prefers-reduced-motion`).
@@ -64,23 +66,39 @@ desarrolló y verificó el proyecto.
 
 ### Contenido dinámico con Jinja2
 
-- `datos.py` centraliza perfil, tecnologías, proyectos, aprendizaje y contacto.
+- `datos.py` centraliza perfil, tecnologías, proyectos, aprendizaje, servicios y
+  contacto.
 - Las tarjetas de tecnologías se agrupan por categoría y muestran su estado.
 - Las tarjetas de proyectos incluyen vista previa, etiquetas de tecnologías,
   estado y enlace al repositorio.
 - La sección Aprendizaje se representa como **línea de tiempo** con el estado de
   cada etapa.
+- La sección Servicios genera sus siete tarjetas y sus tres etapas de trabajo
+  desde listas de `datos.py`.
 - La cabecera reutiliza el mismo objeto de contacto, sin duplicar enlaces.
 
 ### Diseño responsive y menú móvil
 
-- Diseño oscuro con grid y flexbox, verificado en **375, 400, 768 y 1280 px**
-  sin desplazamiento horizontal.
+- Diseño oscuro con grid y flexbox, verificado en **375, 768, 900, 1024, 1366**
+  **y 1920 px** sin desplazamiento horizontal.
 - Menú móvil sin dependencias basado en `<details>/<summary>`.
 - `static/js/menu-movil.js` cierra el menú al seleccionar un enlace, sin
   interceptar el clic: conserva el ancla, el desplazamiento suave y el teclado.
 - Navegación de escritorio visible en pantallas grandes y menú móvil por debajo
-  de 900 px.
+  de 1024 px.
+
+### Servicios informáticos
+
+- Siete tarjetas con nombre, descripción breve, precio referencial desde el que
+  parte cada servicio y modalidad de atención.
+- **Optimización de PC Gamer** se destaca con un acento celeste discreto, sin
+  prometer valores de FPS ni mejoras medidas.
+- Aviso de precios referenciales y bloque **«¿Cómo trabajo?»** con las etapas de
+  diagnóstico, cotización y entrega.
+- La sección es solo informativa: no incluye carrito, pagos, reservas,
+  formularios ni botones de contratación.
+- Los servicios son una actividad complementaria al objetivo profesional de
+  desarrollo y análisis.
 
 ### Accesibilidad
 
@@ -114,7 +132,7 @@ LinkedIn) siguen disponibles en la cabecera del sitio.
 ```
 portafolio-maximiliano-/
 ├── app.py                      Aplicación Flask, rutas, cabeceras y arranque de desarrollo
-├── datos.py                    Perfil, tecnologías, proyectos, aprendizaje y contacto
+├── datos.py                    Perfil, tecnologías, proyectos, aprendizaje, servicios y contacto
 ├── perfil.py                   Ejercicio de Python independiente (no forma parte de la app)
 ├── requirements.txt            Dependencias de producción
 ├── requirements-dev.txt        Dependencias de desarrollo (incluye LiveReload)
@@ -132,12 +150,13 @@ portafolio-maximiliano-/
 │       └── favicon.svg         Icono del sitio
 └── templates/
     ├── base.html               Cabecera, metadatos, enlace de salto y pie de página
-    ├── index.html              Página One Page que incluye las seis secciones
+    ├── index.html              Página One Page que incluye las siete secciones
     └── partials/
         ├── _sobre_mi.html
         ├── _tecnologias.html
         ├── _proyectos.html
         ├── _aprendizaje.html
+        ├── _servicios.html
         └── _contacto.html
 ```
 
@@ -318,6 +337,7 @@ secciones se alimentan de datos reales.
 | Diseño responsive y menú móvil | Completado |
 | Contenido dinámico con Jinja2 | Completado |
 | Accesibilidad, SEO y cabeceras | Completado |
+| Servicios informáticos | Siete tarjetas, aviso de precios y proceso de trabajo |
 | Contacto | Texto profesional y correo visible, sin formulario |
 | Publicación en Vercel | Configuración preparada, pendiente de verificar en Vercel |
 

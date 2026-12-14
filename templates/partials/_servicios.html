@@ -1,0 +1,63 @@
+<section id="servicios" class="servicios">
+  <div class="servicios-contenido">
+    <header class="seccion-encabezado">
+      <span class="seccion-rotulo">05 · Servicios</span>
+      <h2 class="servicios-titulo">Servicios Informáticos</h2>
+
+      <p class="servicios-presentacion">
+        Ofrezco servicios de instalación, configuración y mantenimiento de software
+        para computadores de uso personal, laboral y gaming.
+      </p>
+      <p class="servicios-presentacion">
+        Realizo atención presencial en Santiago y soporte remoto, según el tipo de
+        servicio y las condiciones del equipo.
+      </p>
+    </header>
+
+    <!-- SIETE SERVICIOS CON PRECIOS REFERENCIALES -->
+    <div class="tarjetas-servicios">
+      {% for servicio in servicios %}
+      <article class="tarjeta-servicio{% if servicio.destacado %} tarjeta-servicio-destacada{% endif %}">
+        <h3 class="servicio-titulo">{{ servicio.titulo }}</h3>
+        <p class="servicio-descripcion">{{ servicio.descripcion }}</p>
+
+        <p class="servicio-precio">
+          <span class="servicio-precio-etiqueta">Desde</span>
+          {{ servicio.precio }}
+        </p>
+        <p class="servicio-modalidad">
+          <span class="servicio-modalidad-etiqueta">Modalidad:</span>
+          {{ servicio.modalidad }}
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="servicios-nota">
+      Los precios son referenciales y corresponden a valores iniciales. El costo
+      final depende del estado del equipo, el alcance del trabajo y la modalidad de
+      atención. Los servicios presenciales se coordinan previamente en Santiago.
+    </p>
+
+    <!-- PROCESO DE TRABAJO -->
+    <section class="servicios-proceso" aria-labelledby="titulo-proceso-servicios">
+      <h3 class="servicios-proceso-titulo" id="titulo-proceso-servicios">¿Cómo trabajo?</h3>
+
+      <ol class="pasos-servicios">
+        {% for paso in pasos_servicios %}
+        <li class="paso-servicio">
+          <span class="paso-numero" aria-hidden="true">{{ loop.index }}</span>
+          <h4>{{ paso.titulo }}</h4>
+          <p>{{ paso.descripcion }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+
+      <p class="servicios-aviso">
+        Trabajo con software de procedencia legítima. Antes de intervenir un equipo,
+        informo las recomendaciones de respaldo de información. Las licencias
+        comerciales deben ser proporcionadas o adquiridas legalmente por el cliente.
+      </p>
+    </section>
+  </div>
+</section>
