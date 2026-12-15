@@ -82,7 +82,7 @@ desarrolló y verificó el proyecto.
 - Diseño oscuro con grid y flexbox, verificado en **375, 768, 900, 1024, 1366**
   **y 1920 px** sin desplazamiento horizontal.
 - Menú móvil sin dependencias basado en `<details>/<summary>`.
-- `static/js/menu-movil.js` cierra el menú al seleccionar un enlace, sin
+- `public/static/js/menu-movil.js` cierra el menú al seleccionar un enlace, sin
   interceptar el clic: conserva el ancla, el desplazamiento suave y el teclado.
 - Navegación de escritorio visible en pantallas grandes y menú móvil por debajo
   de 1024 px.
@@ -241,7 +241,8 @@ Abre `http://localhost:5001`.
   local.
 
 Los cambios en `app.py` o `datos.py` reinician el proceso automáticamente; los
-cambios en `templates/`, `static/css/` y `static/js/` se reflejan en caliente.
+cambios en `templates/`, `public/static/css/` y `public/static/js/` se reflejan
+en caliente.
 
 ## Ejecución en producción
 
@@ -278,7 +279,7 @@ Configuración incluida en el repositorio:
 
 | Archivo | Función |
 |---|---|
-| `vercel.json` | Incluye `templates/**` en la función, excluye archivos de desarrollo y añade cabeceras a `/static/**` |
+| `vercel.json` | Incluye `templates/**` y `public/static/**` en la función, excluye archivos de desarrollo y añade cabeceras a `/static/**` |
 | `.python-version` | Fija Python 3.13, la versión usada en desarrollo |
 | `.vercelignore` | Evita subir entornos virtuales, caché, `.env`, `perfil.py` y `requirements-dev.txt` |
 

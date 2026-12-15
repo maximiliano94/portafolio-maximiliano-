@@ -3,7 +3,8 @@
   "functions": {
     "app.py": {
       "includeFiles": [
-        "templates/**"
+        "templates/**",
+        "public/static/**"
       ],
       "excludeFiles": "{perfil.py,requirements-dev.txt,README.md,__pycache__/**,.venv/**}"
     }
